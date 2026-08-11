@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdfbf7;
+  --foreground: #1c1917;
+  --surface-parchment: #fdfbf7;
+  --surface-parchment-subtle: #f8f4ec;
+  --text-charcoal: #1c1917;
+  --text-charcoal-muted: #44403c;
+  --accent-saffron: #d97706;
+  --accent-saffron-light: #fef3c7;
+  --border-subtle: #e7e5e4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-parchment: #fdfbf7;
+  --color-parchment-subtle: #f8f4ec;
+  --color-charcoal: #1c1917;
+  --color-charcoal-muted: #44403c;
+  --color-saffron: #d97706;
+  --color-saffron-light: #fef3c7;
+  --color-border-subtle: #e7e5e4;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(
+    --font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
