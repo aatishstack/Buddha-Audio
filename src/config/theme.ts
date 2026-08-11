@@ -1,6 +1,6 @@
 /**
  * Buddha Audio — Refined Editorial Design Tokens
- * 
+ *
  * Serene, calm, Buddhist-inspired color & typography palette:
  * - Parchment: Warm light background surface (#FDFBF7)
  * - Secondary surface: Warm parchment tone (#F8F4EC)

@@ -69,11 +69,15 @@ export const BookCard: React.FC<BookCardProps> = ({
       </h4>
 
       {authorName && (
-        <p className="text-xs text-charcoal-muted line-clamp-1 mt-0.5">{authorName}</p>
+        <p className="text-xs text-charcoal-muted line-clamp-1 mt-0.5">
+          {authorName}
+        </p>
       )}
 
       {durationFormatted && (
-        <span className="text-[11px] text-stone-500 mt-1 font-mono">{durationFormatted}</span>
+        <span className="text-[11px] text-stone-500 mt-1 font-mono">
+          {durationFormatted}
+        </span>
       )}
     </div>
   );

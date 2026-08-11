@@ -57,7 +57,9 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({
                 <h5 className="text-xs sm:text-sm font-serif font-medium text-charcoal group-hover:text-saffron transition-colors truncate leading-snug">
                   {bookTitle}
                 </h5>
-                <p className="text-[11px] text-charcoal-muted truncate">{chapterTitle}</p>
+                <p className="text-[11px] text-charcoal-muted truncate">
+                  {chapterTitle}
+                </p>
               </div>
             </div>
 

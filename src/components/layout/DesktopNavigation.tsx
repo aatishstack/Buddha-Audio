@@ -16,10 +16,14 @@ export const DesktopNavigation: React.FC = () => {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Desktop main navigation" className="hidden md:flex items-center gap-6">
+    <nav
+      aria-label="Desktop main navigation"
+      className="hidden md:flex items-center gap-6"
+    >
       {NAV_ITEMS.map((item) => {
         const isActive =
-          pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
+          pathname === item.href ||
+          (item.href !== "/" && pathname?.startsWith(item.href));
 
         return (
           <Link

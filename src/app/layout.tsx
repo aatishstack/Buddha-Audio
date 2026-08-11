@@ -20,7 +20,14 @@ export const metadata: Metadata = {
   title: "Buddha Audio — Global Buddhist Knowledge Platform",
   description:
     "Explore serene Buddhist audiobooks, Dhamma teachings, Sutta recitations, guided meditations, articles, and quotes.",
-  keywords: ["Buddhist Audio", "Dhamma", "Suttas", "Meditation", "Audiobooks", "Buddhism"],
+  keywords: [
+    "Buddhist Audio",
+    "Dhamma",
+    "Suttas",
+    "Meditation",
+    "Audiobooks",
+    "Buddhism",
+  ],
 };
 
 export default function RootLayout({

@@ -27,3 +27,10 @@
 - **Context**: Prevent duplicate data access layers and messy architecture.
 - **Decision**: Assign strict single responsibilities: Supabase PostgreSQL (DB Engine), Supabase Auth (Identity), Supabase RLS (Authorization & Isolation), Drizzle ORM (Schemas & Migrations).
 - **Consequences**: Clean separation of concerns with engine-level data security.
+
+## ADR-005: Refined Editorial Typography & Warm Parchment Visual System
+
+- **Status**: Approved (August 2026 Design Refinement Pass)
+- **Context**: Avoid generic black-heavy AI/SaaS dashboard aesthetic; project must feel like a premium, human-designed Buddhist publishing and audio application.
+- **Decision**: Pinned heading typography to `Cormorant Garamond` (Serif) and UI/body to `Inter` (Sans-Serif). Established a 70–80% warm parchment (`#FDFBF7`), 15–25% deep charcoal (`#1C1917`), and 5–10% saffron gold (`#D97706`) color balance. Replaced oversized pill container headers with clean, subtle navigation menus.
+- **Consequences**: Calm, spiritual, timeless visual identity matching the reference design.

@@ -46,12 +46,12 @@ export default function DesignPreviewPage() {
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold text-charcoal tracking-tight leading-tight">
                 Timeless teachings.
-                <br />
-                A quieter mind.
+                <br />A quieter mind.
               </h1>
               <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed max-w-lg">
-                Explore an open-source sanctuary of Buddhist audiobooks, canonical Sutta recitations,
-                and guided meditation teachings for everyday life.
+                Explore an open-source sanctuary of Buddhist audiobooks,
+                canonical Sutta recitations, and guided meditation teachings for
+                everyday life.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Button variant="primary" leftIcon={<Headphones size={18} />}>
@@ -112,9 +112,9 @@ export default function DesignPreviewPage() {
                 Body Text (Inter 15px)
               </span>
               <p className="text-sm sm:text-base text-charcoal leading-relaxed max-w-2xl font-sans">
-                Mind precedes all mental states. Mind is their chief; they are all mind-made. If
-                with a pure mind a person speaks or acts, happiness follows him like his never-departing
-                shadow.
+                Mind precedes all mental states. Mind is their chief; they are
+                all mind-made. If with a pure mind a person speaks or acts,
+                happiness follows him like his never-departing shadow.
               </p>
             </div>
 
@@ -123,7 +123,8 @@ export default function DesignPreviewPage() {
                 Metadata & Caption (Inter 12px)
               </span>
               <p className="text-xs text-charcoal-muted font-sans">
-                Translated by Acharya Buddharakkhita • Duration: 45 mins • Public Domain
+                Translated by Acharya Buddharakkhita • Duration: 45 mins •
+                Public Domain
               </p>
             </div>
           </Card>
@@ -140,37 +141,59 @@ export default function DesignPreviewPage() {
             <div className="p-4 rounded-xl bg-parchment border border-border-subtle shadow-xs space-y-1">
               <div className="w-full h-10 rounded-lg bg-[#FDFBF7] border border-stone-300/40" />
               <p className="text-xs font-semibold text-charcoal">Parchment</p>
-              <p className="text-[11px] text-charcoal-muted font-mono">#FDFBF7</p>
+              <p className="text-[11px] text-charcoal-muted font-mono">
+                #FDFBF7
+              </p>
             </div>
 
             <div className="p-4 rounded-xl bg-parchment-subtle border border-border-subtle shadow-xs space-y-1">
               <div className="w-full h-10 rounded-lg bg-[#F8F4EC] border border-stone-300/40" />
-              <p className="text-xs font-semibold text-charcoal">Parchment Subtle</p>
-              <p className="text-[11px] text-charcoal-muted font-mono">#F8F4EC</p>
+              <p className="text-xs font-semibold text-charcoal">
+                Parchment Subtle
+              </p>
+              <p className="text-[11px] text-charcoal-muted font-mono">
+                #F8F4EC
+              </p>
             </div>
 
             <div className="p-4 rounded-xl bg-parchment border border-border-subtle shadow-xs space-y-1">
               <div className="w-full h-10 rounded-lg bg-[#1C1917]" />
-              <p className="text-xs font-semibold text-charcoal">Deep Charcoal</p>
-              <p className="text-[11px] text-charcoal-muted font-mono">#1C1917</p>
+              <p className="text-xs font-semibold text-charcoal">
+                Deep Charcoal
+              </p>
+              <p className="text-[11px] text-charcoal-muted font-mono">
+                #1C1917
+              </p>
             </div>
 
             <div className="p-4 rounded-xl bg-parchment border border-border-subtle shadow-xs space-y-1">
               <div className="w-full h-10 rounded-lg bg-[#57534E]" />
-              <p className="text-xs font-semibold text-charcoal">Muted Charcoal</p>
-              <p className="text-[11px] text-charcoal-muted font-mono">#57534E</p>
+              <p className="text-xs font-semibold text-charcoal">
+                Muted Charcoal
+              </p>
+              <p className="text-[11px] text-charcoal-muted font-mono">
+                #57534E
+              </p>
             </div>
 
             <div className="p-4 rounded-xl bg-parchment border border-border-subtle shadow-xs space-y-1">
               <div className="w-full h-10 rounded-lg bg-[#D97706]" />
-              <p className="text-xs font-semibold text-charcoal">Saffron Gold</p>
-              <p className="text-[11px] text-charcoal-muted font-mono">#D97706</p>
+              <p className="text-xs font-semibold text-charcoal">
+                Saffron Gold
+              </p>
+              <p className="text-[11px] text-charcoal-muted font-mono">
+                #D97706
+              </p>
             </div>
 
             <div className="p-4 rounded-xl bg-parchment border border-border-subtle shadow-xs space-y-1">
               <div className="w-full h-10 rounded-lg bg-[#FEF3C7] border border-amber-300/60" />
-              <p className="text-xs font-semibold text-charcoal">Soft Saffron</p>
-              <p className="text-[11px] text-charcoal-muted font-mono">#FEF3C7</p>
+              <p className="text-xs font-semibold text-charcoal">
+                Soft Saffron
+              </p>
+              <p className="text-[11px] text-charcoal-muted font-mono">
+                #FEF3C7
+              </p>
             </div>
           </div>
         </section>
@@ -317,23 +340,33 @@ export default function DesignPreviewPage() {
 
           <Card className="space-y-4">
             <div>
-              <span className="text-xs text-charcoal-muted font-mono mb-1 block">0% Complete</span>
+              <span className="text-xs text-charcoal-muted font-mono mb-1 block">
+                0% Complete
+              </span>
               <ProgressBar progressPercentage={0} />
             </div>
             <div>
-              <span className="text-xs text-charcoal-muted font-mono mb-1 block">25% Complete</span>
+              <span className="text-xs text-charcoal-muted font-mono mb-1 block">
+                25% Complete
+              </span>
               <ProgressBar progressPercentage={25} />
             </div>
             <div>
-              <span className="text-xs text-charcoal-muted font-mono mb-1 block">50% Complete</span>
+              <span className="text-xs text-charcoal-muted font-mono mb-1 block">
+                50% Complete
+              </span>
               <ProgressBar progressPercentage={50} />
             </div>
             <div>
-              <span className="text-xs text-charcoal-muted font-mono mb-1 block">75% Complete</span>
+              <span className="text-xs text-charcoal-muted font-mono mb-1 block">
+                75% Complete
+              </span>
               <ProgressBar progressPercentage={75} />
             </div>
             <div>
-              <span className="text-xs text-charcoal-muted font-mono mb-1 block">100% Complete</span>
+              <span className="text-xs text-charcoal-muted font-mono mb-1 block">
+                100% Complete
+              </span>
               <ProgressBar progressPercentage={100} />
             </div>
           </Card>

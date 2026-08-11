@@ -24,7 +24,9 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           {title}
         </h3>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-charcoal-muted mt-0.5">{subtitle}</p>
+          <p className="text-xs sm:text-sm text-charcoal-muted mt-0.5">
+            {subtitle}
+          </p>
         )}
       </div>
 
@@ -34,7 +36,10 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-saffron hover:text-amber-700 transition-colors shrink-0 group select-none pb-0.5"
         >
           <span>{viewAllText}</span>
-          <ChevronRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight
+            size={16}
+            className="transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       )}
     </div>

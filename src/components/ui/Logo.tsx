@@ -2,12 +2,14 @@ import * as React from "react";
 import Link from "next/link";
 
 export interface LogoProps {
+  title?: string;
   size?: "sm" | "md" | "lg";
   showWordmark?: boolean;
   className?: string;
 }
 
 export const Logo: React.FC<LogoProps> = ({
+  title = "Buddha Audio",
   size = "md",
   showWordmark = true,
   className = "",
@@ -53,7 +55,7 @@ export const Logo: React.FC<LogoProps> = ({
         <span
           className={`font-serif font-semibold text-charcoal tracking-tight group-hover:text-saffron transition-colors ${textSizes[size]}`}
         >
-          Buddha Audio
+          {title}
         </span>
       )}
     </Link>
