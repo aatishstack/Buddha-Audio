@@ -1,22 +1,29 @@
+"use client";
+
 import * as React from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { PlayButton } from "@/components/ui/PlayButton";
-import { DEMO_MEDITATIONS } from "@/features/meditation/data/demo-meditations";
+import { useGuidedMeditations } from "@/features/meditation/hooks/useMeditation";
+import { useLanguageStore } from "@/stores/useLanguageStore";
 import { Sparkles } from "lucide-react";
 
 export const MeditationSection: React.FC = () => {
+  const { meditations } = useGuidedMeditations();
+  const { dictionary } = useLanguageStore();
+  const t = dictionary.home.guidedMeditation;
+
   return (
     <section className="space-y-4">
       <SectionHeader
-        title="Guided Meditation"
-        subtitle="Pause. Breathe. Return to awareness."
+        title={t.title}
+        subtitle={t.subtitle}
         viewAllHref="/categories/meditation"
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {DEMO_MEDITATIONS.map((item) => (
+        {meditations.map((item) => (
           <Card
             key={item.id}
             variant="interactive"

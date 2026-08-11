@@ -3,18 +3,21 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguageStore } from "@/stores/useLanguageStore";
 import { Home, Library, Bookmark, Grid, User } from "lucide-react";
-
-const NAV_ITEMS = [
-  { label: "Home", href: "/", icon: Home },
-  { label: "Library", href: "/library", icon: Library },
-  { label: "Bookmarks", href: "/bookmarks", icon: Bookmark },
-  { label: "Categories", href: "/categories", icon: Grid },
-  { label: "Profile", href: "/profile", icon: User },
-];
 
 export const BottomNavigation: React.FC = () => {
   const pathname = usePathname();
+  const { dictionary } = useLanguageStore();
+  const t = dictionary.common;
+
+  const NAV_ITEMS = [
+    { label: t.home, href: "/", icon: Home },
+    { label: t.library, href: "/library", icon: Library },
+    { label: t.bookmarks, href: "/bookmarks", icon: Bookmark },
+    { label: t.categories, href: "/categories", icon: Grid },
+    { label: t.profile, href: "/profile", icon: User },
+  ];
 
   return (
     <nav

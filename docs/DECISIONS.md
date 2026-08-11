@@ -34,3 +34,24 @@
 - **Context**: Avoid generic black-heavy AI/SaaS dashboard aesthetic; project must feel like a premium, human-designed Buddhist publishing and audio application.
 - **Decision**: Pinned heading typography to `Cormorant Garamond` (Serif) and UI/body to `Inter` (Sans-Serif). Established a 70–80% warm parchment (`#FDFBF7`), 15–25% deep charcoal (`#1C1917`), and 5–10% saffron gold (`#D97706`) color balance. Replaced oversized pill container headers with clean, subtle navigation menus.
 - **Consequences**: Calm, spiritual, timeless visual identity matching the reference design.
+
+## ADR-006: Repository Interface Data Abstraction Strategy
+
+- **Status**: Approved (August 2026 Step 5)
+- **Context**: Prevent UI components from importing demo data files directly (`demo-books.ts`, etc.) so that switching from in-memory demo data to Supabase database queries requires zero UI component rewrites.
+- **Decision**: All domain data is accessed through repository interfaces (`BooksRepository`, `CategoriesRepository`, `TeachingsRepository`, `MeditationRepository`, `QuotesRepository`) instantiated via a central `RepositoryFactory` (`src/lib/data/repository-factory.ts`) driven by `CURRENT_DATA_SOURCE`.
+- **Consequences**: Complete decoupling of UI presentation components from data storage implementations.
+
+## ADR-007: Application UI Language Decoupled from Content Language
+
+- **Status**: Approved (August 2026 Step 5)
+- **Context**: Need clean architecture for multilingual interface translation without confusing application UI language with audio track content language.
+- **Decision**: Treat application UI language (`en`, `hi`, `mr`) as an independent system driven by client-side translation dictionaries (`src/lib/i18n/dictionaries/`), while content items retain independent language metadata (`content.language`).
+- **Consequences**: Application interface can switch seamlessly between English, Hindi, and Marathi without requiring forced machine translations of original audio titles.
+
+## ADR-008: Multilingual UI Language Foundation (English, Hindi, Marathi)
+
+- **Status**: Approved (August 2026 Step 5)
+- **Context**: Support initial core languages (English, Hindi, Marathi) for Buddhist practitioners in India and globally.
+- **Decision**: Implemented client-side Zustand language store (`useLanguageStore`) with `localStorage` persistence (`buddha_audio_language`) compatible with Web, PWA, and Capacitor WebViews. Added standard, natural Hindi (`hi`) and Marathi (`mr`) dictionaries preserving authentic Pali Buddhist terms.
+- **Consequences**: Reactive language switching across all navigation bars, home sections, settings, and profile screens.

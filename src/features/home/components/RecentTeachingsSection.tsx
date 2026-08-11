@@ -1,20 +1,27 @@
+"use client";
+
 import * as React from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Badge } from "@/components/ui/Badge";
 import { PlayButton } from "@/components/ui/PlayButton";
-import { DEMO_TEACHINGS } from "@/features/teachings/data/demo-teachings";
+import { useRecentTeachings } from "@/features/teachings/hooks/useTeachings";
+import { useLanguageStore } from "@/stores/useLanguageStore";
 
 export const RecentTeachingsSection: React.FC = () => {
+  const { teachings } = useRecentTeachings();
+  const { dictionary } = useLanguageStore();
+  const t = dictionary.home.recentTeachings;
+
   return (
     <section className="space-y-4">
       <SectionHeader
-        title="Recent Teachings & Discourses"
-        subtitle="New Dhamma talks and audio recordings"
+        title={t.title}
+        subtitle={t.subtitle}
         viewAllHref="/articles"
       />
 
       <div className="bg-parchment-subtle border border-border-subtle rounded-2xl divide-y divide-border-subtle">
-        {DEMO_TEACHINGS.map((item) => (
+        {teachings.map((item) => (
           <div
             key={item.id}
             className="p-3.5 sm:p-4 flex items-center justify-between gap-4 hover:bg-amber-100/30 transition-colors group select-none"

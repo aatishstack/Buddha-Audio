@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Search, User } from "lucide-react";
+import { Search, User, Settings } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { IconButton } from "@/components/ui/IconButton";
+import { useLanguageStore } from "@/stores/useLanguageStore";
 
 export interface TopBarProps {
   title?: string;
@@ -18,6 +19,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   showSearch = true,
   className = "",
 }) => {
+  const { dictionary } = useLanguageStore();
+  const t = dictionary.common;
+
   return (
     <header
       className={`sticky top-0 z-30 w-full bg-parchment/95 backdrop-blur-md border-b border-border-subtle transition-colors ${className}`}
@@ -29,22 +33,24 @@ export const TopBar: React.FC<TopBarProps> = ({
         {/* Center: Desktop Editorial Nav */}
         <DesktopNavigation />
 
-        {/* Right: Search & Profile */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Right: Search, Settings & Profile */}
+        <div className="flex items-center gap-1 sm:gap-1.5">
           {showSearch && (
             <Link href="/search">
-              <IconButton
-                aria-label="Search audiobooks and suttas"
-                variant="ghost"
-                size="md"
-              >
+              <IconButton aria-label={t.search} variant="ghost" size="md">
                 <Search size={19} />
               </IconButton>
             </Link>
           )}
 
+          <Link href="/settings">
+            <IconButton aria-label={t.settings} variant="ghost" size="md">
+              <Settings size={19} />
+            </IconButton>
+          </Link>
+
           <Link href="/profile">
-            <IconButton aria-label="User Profile" variant="ghost" size="md">
+            <IconButton aria-label={t.profile} variant="ghost" size="md">
               <User size={19} />
             </IconButton>
           </Link>

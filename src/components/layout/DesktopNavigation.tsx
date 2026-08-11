@@ -3,17 +3,20 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const NAV_ITEMS = [
-  { label: "Home", href: "/" },
-  { label: "Library", href: "/library" },
-  { label: "Bookmarks", href: "/bookmarks" },
-  { label: "Categories", href: "/categories" },
-  { label: "Articles", href: "/articles" },
-];
+import { useLanguageStore } from "@/stores/useLanguageStore";
 
 export const DesktopNavigation: React.FC = () => {
   const pathname = usePathname();
+  const { dictionary } = useLanguageStore();
+  const t = dictionary.common;
+
+  const NAV_ITEMS = [
+    { label: t.home, href: "/" },
+    { label: t.library, href: "/library" },
+    { label: t.bookmarks, href: "/bookmarks" },
+    { label: t.categories, href: "/categories" },
+    { label: t.articles, href: "/articles" },
+  ];
 
   return (
     <nav

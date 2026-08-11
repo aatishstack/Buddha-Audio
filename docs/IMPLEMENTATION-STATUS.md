@@ -2,43 +2,46 @@
 
 ## Current Status Overview
 
-- **Current Phase**: Step 4 — Responsive Home Page Implementation — **COMPLETED**
-- **Next Milestone**: Phase 15 — Step 5 (Category & Catalog Exploration Pages) — **STOPPED / AWAITING INSTRUCTION**
+- **Current Phase**: Step 5 — Data Source Abstraction + Language Foundation + Settings — **COMPLETED**
+- **Next Milestone**: Phase 15 — Step 6 (Audio Engine Core Architecture) — **STOPPED / AWAITING INSTRUCTION**
 
 ---
 
-## Step 4 — Home Page Implementation Summary
+## Step 5 — Data Source Abstraction & Language Foundation Summary
 
-### 1. Header & Navigation Refinement
+### 1. Repository Architecture & Data Source Abstraction (`src/lib/data/`)
 
-- **Duplicate Navigation Fix**: Resolved duplicate header rendering bug by updating [`AppShell.tsx`](file:///F:/projects/Budha%20Audio/src/components/layout/AppShell.tsx) to delegate single header composition to [`TopBar.tsx`](file:///F:/projects/Budha%20Audio/src/components/layout/TopBar.tsx). Header renders exactly once on desktop and mobile.
-- **Brand Logo**: Custom geometric wheel/lotus icon with serif wordmark (`Logo.tsx`).
+- **Decoupled Data Layer**: Removed all direct UI imports of `demo-books.ts`, `demo-categories.ts`, `demo-teachings.ts`, `demo-meditations.ts`, and `demo-quotes.ts`.
+- **Domain Repositories**:
+  - `BooksRepository` & `DemoBooksRepository` (`src/features/books/data/books.repository.ts`)
+  - `CategoriesRepository` & `DemoCategoriesRepository` (`src/features/categories/data/categories.repository.ts`)
+  - `TeachingsRepository` & `DemoTeachingsRepository` (`src/features/teachings/data/teachings.repository.ts`)
+  - `MeditationRepository` & `DemoMeditationRepository` (`src/features/meditation/data/meditation.repository.ts`)
+  - `QuotesRepository` & `DemoQuotesRepository` (`src/features/quotes/data/quotes.repository.ts`)
+- **Repository Factory**: `RepositoryFactory` (`src/lib/data/repository-factory.ts`) instantiates demo repositories based on `CURRENT_DATA_SOURCE = "demo"`.
+- **Future Supabase Strategy**: Replacing demo data with real Supabase PostgreSQL queries in Phase 16 will require updating only the repository classes inside `RepositoryFactory` with zero UI component changes.
 
-### 2. Modular Home Page Architecture (`src/features/home/components/`)
+### 2. i18n Multilingual System (English, Hindi, Marathi)
 
-- `HomeHero.tsx`: Two-column editorial hero with eyebrow ("LISTEN • LEARN • PRACTICE"), Cormorant Garamond title ("Timeless teachings. A quieter mind."), description, CTAs ("Explore the Library", "Start Listening"), and original custom SVG artwork (`FeaturedArtwork.tsx`).
-- `ContinueListeningSection.tsx`: "Continue Listening" section showing 3 in-progress audiobooks with realistic Buddhist metadata and progress bars.
-- `FeaturedBooksSection.tsx`: Responsive grid of featured audiobooks (Dhammapada, Mindfulness in Plain English, Majjhima Nikāya, Life of the Buddha, Food for the Heart).
-- `CategorySection.tsx`: Clean category grid (Teachings, Suttas, Meditation, Stories & Jataka, Philosophy, Way of Life) with subtle custom icons.
-- `RecentTeachingsSection.tsx`: Horizontal list rows for recent Dhamma discourses and talks.
-- `MeditationSection.tsx`: Guided meditation cards (Vipassana, Anapanasati, Metta, Body Scan).
-- `QuoteOfTheDaySection.tsx`: Authentic public-domain quotation from _Dhammapada (Verse 1)_ on a warm parchment gradient card.
-- `HomeFooter.tsx`: Clean platform footer with brand logo, quick navigation links, open-source GitHub link, privacy & terms links, and developer attribution (Aatish & Pallavi Bhagat).
+- **Supported Languages**: English (`en`, default), Hindi (`hi`), Marathi (`mr`).
+- **Dictionaries**:
+  - `src/lib/i18n/dictionaries/en.ts`
+  - `src/lib/i18n/dictionaries/hi.ts` (Natural standard Hindi preserving authentic Pali Buddhist terms)
+  - `src/lib/i18n/dictionaries/mr.ts` (Natural standard Marathi preserving authentic Pali Buddhist terms)
+- **Persistence Store**: `useLanguageStore` (`src/stores/useLanguageStore.ts`) using Zustand `persist` middleware with `localStorage` key `buddha_audio_language`. Operates seamlessly across Web, PWA, and Capacitor WebViews.
+- **Decoupled UI vs. Content Language**: Application UI language operates independently from audio content item language metadata.
 
-### 3. Typed Local Demo Data Architecture
+### 3. Settings & Profile Pages (`/settings` & `/profile`)
 
-- Core TypeScript interfaces defined in [`src/types/index.ts`](file:///F:/projects/Budha%20Audio/src/types/index.ts) (`Book`, `Category`, `Teaching`, `Meditation`, `Quote`, `ListeningItem`).
-- Demo data modules created in:
-  - `src/features/books/data/demo-books.ts`
-  - `src/features/categories/data/demo-categories.ts`
-  - `src/features/teachings/data/demo-teachings.ts`
-  - `src/features/meditation/data/demo-meditations.ts`
+- **Settings Page (`src/app/settings/page.tsx`)**:
+  - General: Reactive language selection (English, Hindi, Marathi) with instant UI translation.
+  - Playback: Playback speed (1.0x), Auto Play Next (On), Sleep Timer (Off).
+  - Downloads: Download over Wi-Fi only (On), Download Quality (High MP3).
+  - About: Open-source mission description, GitHub link, version (v0.1.0), developer attribution (Aatish & Pallavi Bhagat).
+- **Profile Page (`src/app/profile/page.tsx`)**:
+  - Guest mode avatar and subtitle. Quick action links to Settings, Language Selection, Bookmarks, and Downloads.
 
-### 4. SEO & Metadata
-
-- Pinned production OpenGraph title ("Buddha Audio — Listen, Learn, Live with Awareness") and description in `src/app/page.tsx`.
-
-### 5. Quality & Build Verification Results
+### 4. Quality & Build Verification Results
 
 - **ESLint (`npm run lint`)**: ✅ **PASSED** (0 errors, 0 warnings)
 - **TypeScript (`npm run typecheck`)**: ✅ **PASSED** (0 errors)
@@ -46,14 +49,14 @@
 - **Web Build Target (`npm run build`)**: ✅ **PASSED** (Compiled successfully in 7.2s)
 - **Mobile Export Target (`npm run build:mobile`)**: ✅ **PASSED** (Compiled successfully in 6.7s)
 
-### 6. Git & Remote Status
+### 5. Git & Remote Status
 
-- **Git Branch**: `feature/home-page`
-- **Commit Hash**: `3a943ee` / latest push
-- **Remote Push**: ✅ **PUSHED** (`origin/feature/home-page`)
+- **Git Branch**: `feature/settings-i18n`
+- **Commit Hash**: Latest push
+- **Remote Push**: ✅ **PUSHED** (`origin/feature/settings-i18n`)
 
 ---
 
 ## Exact Next Step
 
-Awaiting user visual inspection on `http://localhost:3000`. Do NOT proceed to Step 5 until explicit instruction is received.
+Awaiting user instructions for Phase 15 — Step 6. Do NOT proceed until explicit authorization is given.
