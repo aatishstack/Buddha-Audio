@@ -14,7 +14,6 @@ export class AudioEngine {
   private audio: HTMLAudioElement | null = null;
   private callbacks: AudioEngineCallbacks = {};
   private currentLoadId = 0;
-  private isInitialized = false;
 
   private constructor() {
     // Singleton pattern
@@ -27,18 +26,26 @@ export class AudioEngine {
     return AudioEngine.instance;
   }
 
-  public init(callbacks: AudioEngineCallbacks): void {
-    this.callbacks = callbacks;
-
-    if (typeof window === "undefined" || this.isInitialized) {
+  private ensureAudioInitialized(): void {
+    if (typeof window === "undefined" || this.audio) {
       return;
     }
 
-    this.audio = new Audio();
-    this.audio.preload = "metadata";
+    try {
+      this.audio = new Audio();
+      this.audio.preload = "metadata";
+      this.attachEventListeners();
+    } catch (err) {
+      console.error(
+        "[AudioEngine] Failed to initialize HTMLAudioElement:",
+        err,
+      );
+    }
+  }
 
-    this.attachEventListeners();
-    this.isInitialized = true;
+  public init(callbacks: AudioEngineCallbacks): void {
+    this.callbacks = callbacks;
+    this.ensureAudioInitialized();
   }
 
   public updateCallbacks(callbacks: AudioEngineCallbacks): void {
@@ -81,6 +88,7 @@ export class AudioEngine {
 
     this.audio.addEventListener("error", () => {
       const err = this.audio?.error;
+      console.error("[AudioEngine] HTMLAudioElement emitted error:", err);
       let msg = "Unable to play this recording right now.";
       if (err?.code === MediaError.MEDIA_ERR_NETWORK) {
         msg = "Network error. Please check your internet connection.";
@@ -97,7 +105,13 @@ export class AudioEngine {
     volume = 1.0,
     playbackRate = 1.0,
   ): Promise<void> {
-    if (!this.audio) return;
+    this.ensureAudioInitialized();
+    if (!this.audio) {
+      console.error(
+        "[AudioEngine] Cannot load audio: window is undefined or HTMLAudioElement failed to instantiate.",
+      );
+      return;
+    }
 
     const loadId = ++this.currentLoadId;
     this.callbacks.onStateChange?.("loading");
@@ -116,22 +130,28 @@ export class AudioEngine {
         this.audio.pause();
       }
     } catch (err: unknown) {
+      console.error("[AudioEngine] play() Promise rejected for URL:", url, err);
       if (this.currentLoadId === loadId) {
-        // Ignore AbortError caused by rapid track changes
         if (err instanceof Error && err.name === "AbortError") {
           return;
         }
+        const errMsg =
+          err instanceof Error
+            ? err.message
+            : "Unable to play this recording right now.";
         this.callbacks.onStateChange?.("error");
-        this.callbacks.onError?.("Unable to play this recording right now.");
+        this.callbacks.onError?.(errMsg);
       }
     }
   }
 
   public async play(): Promise<void> {
+    this.ensureAudioInitialized();
     if (!this.audio || !this.audio.src) return;
     try {
       await this.audio.play();
-    } catch {
+    } catch (err) {
+      console.error("[AudioEngine] play() error:", err);
       this.callbacks.onStateChange?.("error");
     }
   }
