@@ -24,6 +24,7 @@ graph TD
 ---
 
 ## 2. Environment & Build Commands
+
 - **Web Production Build (Vercel)**:
   `npm run build`
   Runs default Next.js v16.2.11 build with full SSR, ISR (`revalidate`), dynamic OpenGraph, and server components.
@@ -34,7 +35,9 @@ graph TD
 ---
 
 ## 3. Infrastructure Cost & Scaling Triggers
+
 The application starts within free tiers but has documented upgrade paths:
+
 - **Supabase**: 500MB DB free $\rightarrow$ **Supabase Pro** ($25/mo) upon exceeding database storage or requiring automated backups.
 - **Vercel**: 100GB bandwidth free $\rightarrow$ **Vercel Pro** ($20/mo) upon team scale or >100GB traffic.
 - **Cloudflare R2**: 10GB storage free $\rightarrow$ **$0.015/GB/mo** with **$0 Egress fees**.

@@ -1,6 +1,7 @@
 # Buddha Audio — Database Design Document
 
 ## Schema Overview
+
 The database uses **PostgreSQL** (hosted on Supabase) accessed via **Drizzle ORM**. It is fully normalized, enforces referential integrity, supports multilingual content metadata, content licensing, multi-source audio resolving, and fine-grained Row Level Security (RLS).
 
 ---
@@ -37,7 +38,9 @@ erDiagram
 ## Table Specifications
 
 ### 1. `profiles`
+
 Extends Supabase `auth.users`.
+
 - `id` (uuid, PK, references `auth.users.id`)
 - `email` (text, unique)
 - `full_name` (text)
@@ -48,6 +51,7 @@ Extends Supabase `auth.users`.
 - `updated_at` (timestamp with tz)
 
 ### 2. `authors`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `name` (text, not null)
 - `slug` (text, unique, not null)
@@ -56,6 +60,7 @@ Extends Supabase `auth.users`.
 - `created_at` (timestamp with tz)
 
 ### 3. `narrators`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `name` (text, not null)
 - `slug` (text, unique, not null)
@@ -64,6 +69,7 @@ Extends Supabase `auth.users`.
 - `created_at` (timestamp with tz)
 
 ### 4. `content_licenses`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `name` (text, not null) -- e.g., 'Public Domain', 'CC BY 4.0', 'Permission Granted'
 - `code` (varchar(50), unique, not null) -- e.g., 'public-domain', 'cc-by-4.0'
@@ -74,6 +80,7 @@ Extends Supabase `auth.users`.
 - `license_url` (text)
 
 ### 5. `categories`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `name` (text, not null)
 - `slug` (text, unique, not null)
@@ -83,6 +90,7 @@ Extends Supabase `auth.users`.
 - `created_at` (timestamp with tz)
 
 ### 6. `books`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `title` (text, not null)
 - `slug` (text, unique, not null)
@@ -101,6 +109,7 @@ Extends Supabase `auth.users`.
 - `updated_at` (timestamp with tz)
 
 ### 7. `chapters`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `book_id` (uuid, FK -> `books.id`, on delete cascade)
 - `chapter_number` (integer, not null)
@@ -111,6 +120,7 @@ Extends Supabase `auth.users`.
 - `created_at` (timestamp with tz)
 
 ### 8. `audio_sources`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `chapter_id` (uuid, FK -> `chapters.id`, on delete cascade)
 - `provider` (varchar(50), not null) -- 'external_direct', 'cloudflare_r2', 'archive_org'
@@ -125,10 +135,12 @@ Extends Supabase `auth.users`.
 - `created_at` (timestamp with tz)
 
 ### 9. `book_categories`
+
 - `book_id` (uuid, FK -> `books.id`, PK component)
 - `category_id` (uuid, FK -> `categories.id`, PK component)
 
 ### 10. `articles`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `title` (text, not null)
 - `slug` (text, unique, not null)
@@ -143,6 +155,7 @@ Extends Supabase `auth.users`.
 - `created_at` (timestamp with tz)
 
 ### 11. `quotes`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `quote_text` (text, not null)
 - `source_text` (text) -- e.g. "Dhammapada Verse 5"
@@ -151,6 +164,7 @@ Extends Supabase `auth.users`.
 - `is_featured` (boolean, default false)
 
 ### 12. `listening_progress`
+
 - `id` (uuid, PK, default gen_random_uuid())
 - `user_id` (uuid, FK -> `profiles.id`, on delete cascade)
 - `book_id` (uuid, FK -> `books.id`, on delete cascade)
@@ -160,11 +174,13 @@ Extends Supabase `auth.users`.
 - `last_listened_at` (timestamp with tz, default now())
 
 ### 13. `bookmarks` & `favorites` & `downloads`
+
 - User relation tables mapping `user_id` to `book_id` / `chapter_id` with timestamps.
 
 ---
 
 ## Indexing Strategy
+
 - **Full-Text Search**: GIN index on `books.title`, `books.description`, `chapters.title`, `articles.title`, `articles.content_markdown`.
 - **Foreign Keys**: B-Tree indexes on all FK relationships (`book_id`, `author_id`, `chapter_id`, `user_id`).
 - **Slugs**: Unique indexes on all `slug` columns for rapid O(1) route lookups.
