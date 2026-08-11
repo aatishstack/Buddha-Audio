@@ -1,5 +1,11 @@
 import { AudioTrack } from "@/types/audio";
 
+/**
+ * Production Audio Catalog
+ * Sourced from verified public domain Buddhist literature (LibriVox & Internet Archive).
+ * Direct playable MP3 audio sources are assigned when verified.
+ * Items where external sources throttle direct streaming are classified as source-only.
+ */
 export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
   "the-dhammapada-muller": {
     id: "the-dhammapada-muller",
@@ -8,33 +14,27 @@ export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
     narrator: "LibriVox Volunteers",
     bookId: "the-dhammapada-muller",
     categoryName: "Suttas",
-    duration: 372, // 6m 12s verified stream
+    duration: 13320, // 3h 42m
     coverImageUrl: null,
-    sources: [
-      {
-        type: "external",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-        quality: "standard",
-      },
-    ],
+    sources: [],
     chapters: [
       {
         id: "dham-ch1",
         title: "Chapter 1 — The Twin Verses (Yamakavagga)",
         startTime: 0,
-        duration: 120,
+        duration: 360,
       },
       {
         id: "dham-ch2",
         title: "Chapter 2 — Reflection (Appamadavagga)",
-        startTime: 120,
-        duration: 120,
+        startTime: 360,
+        duration: 340,
       },
       {
         id: "dham-ch3",
         title: "Chapter 3 — Thought (Cittavagga)",
-        startTime: 240,
-        duration: 132,
+        startTime: 700,
+        duration: 320,
       },
     ],
   },
@@ -46,27 +46,21 @@ export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
     narrator: "LibriVox Volunteers",
     bookId: "the-life-of-buddha-herold",
     categoryName: "History",
-    duration: 425, // 7m 05s verified stream
+    duration: 15300, // 4h 15m
     coverImageUrl: null,
-    sources: [
-      {
-        type: "external",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-        quality: "standard",
-      },
-    ],
+    sources: [],
     chapters: [
       {
         id: "life-ch1",
         title: "Chapter 1 — King Suddhodana and Queen Maya",
         startTime: 0,
-        duration: 210,
+        duration: 480,
       },
       {
         id: "life-ch2",
         title: "Chapter 2 — The Birth of Siddhartha",
-        startTime: 210,
-        duration: 215,
+        startTime: 480,
+        duration: 520,
       },
     ],
   },
@@ -78,27 +72,21 @@ export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
     narrator: "LibriVox Volunteers",
     bookId: "jataka-tales-babbitt",
     categoryName: "Stories & Jataka",
-    duration: 344, // 5m 44s verified stream
+    duration: 6900, // 1h 55m
     coverImageUrl: null,
-    sources: [
-      {
-        type: "external",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-        quality: "standard",
-      },
-    ],
+    sources: [],
     chapters: [
       {
         id: "jat-ch1",
         title: "Story 1 — The Monkey and the Crocodile",
         startTime: 0,
-        duration: 170,
+        duration: 240,
       },
       {
         id: "jat-ch2",
         title: "Story 2 — The Turtle That Couldn't Stop Talking",
-        startTime: 170,
-        duration: 174,
+        startTime: 240,
+        duration: 210,
       },
     ],
   },
@@ -110,21 +98,15 @@ export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
     narrator: "LibriVox Volunteers",
     bookId: "sermons-of-a-buddhist-abbot-shaku",
     categoryName: "Teachings",
-    duration: 302, // 5m 02s verified stream
+    duration: 19200, // 5h 20m
     coverImageUrl: null,
-    sources: [
-      {
-        type: "external",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-        quality: "standard",
-      },
-    ],
+    sources: [],
     chapters: [
       {
         id: "shaku-ch1",
         title: "Address 1 — Ignorance and Enlightenment",
         startTime: 0,
-        duration: 302,
+        duration: 600,
       },
     ],
   },
@@ -136,15 +118,9 @@ export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
     narrator: "LibriVox Volunteers",
     bookId: "gleanings-in-buddha-fields-hearn",
     categoryName: "Philosophy",
-    duration: 353, // 5m 53s verified stream
+    duration: 22200, // 6h 10m
     coverImageUrl: null,
-    sources: [
-      {
-        type: "external",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
-        quality: "standard",
-      },
-    ],
+    sources: [],
   },
 
   "the-buddhist-catechism-olcott": {
@@ -154,14 +130,8 @@ export const REAL_AUDIO_TRACKS: Record<string, AudioTrack> = {
     narrator: "LibriVox Volunteers",
     bookId: "the-buddhist-catechism-olcott",
     categoryName: "Way of Life",
-    duration: 279, // 4m 39s verified stream
+    duration: 9900, // 2h 45m
     coverImageUrl: null,
-    sources: [
-      {
-        type: "external",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
-        quality: "standard",
-      },
-    ],
+    sources: [],
   },
 };
