@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buddha Audio — Global Buddhist Knowledge & Audio Platform
 
-## Getting Started
+> **Buddha Audio** is a serene, open-source Buddhist knowledge and audio platform engineered for the global Buddhist community across Web, PWA, Android, and iOS.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🌟 Overview & Product Purpose
+
+Buddha Audio brings together Buddhist audiobooks, Dhamma teachings, Sutta recitations, guided meditations, inspirational stories (including Jataka tales), articles, and quotes into a unified, distraction-free digital sanctuary.
+
+Designed with warm parchment surfaces (`#FDFBF7`), deep charcoal typography (`#1C1917`), and subtle saffron accents (`#D97706`), the platform provides a calm space for Monastics, lay practitioners, daily meditators, and scholars worldwide.
+
+---
+
+## 🛠️ Architecture Overview
+
+Buddha Audio is architected with a **Dual-Target Build System**:
+
+```text
+                               ┌──► Web Target (Vercel) ──► SSR / ISR / SEO / Metadata
+Next.js 16.2.11 (Active LTS) ──┤
+                               └──► Mobile Target (Capacitor 8.4.2) ──► Static Export ──► Android / iOS
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Web Application Target**: Deployed on Vercel with full Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), dynamic OpenGraph tags, and search engine optimization (SEO).
+- **Mobile Application Target**: Packaged natively via Capacitor v8.4.2 into Android and iOS WebViews, utilizing client-side data fetching via Supabase Client SDK and TanStack Query.
+- **Source-First Audio Resolver**: Streams external direct legally-usable audio URLs first, fallback URLs second, and Cloudflare R2 only when self-hosting is required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔬 Tech Stack Summary
 
-## Learn More
+- **Framework**: Next.js v16.2.11 (App Router, TypeScript strict mode)
+- **Styling**: Tailwind CSS & Lucide Icons
+- **Client State**: Zustand (Global Audio Engine)
+- **Server State**: TanStack React Query
+- **Database & Auth**: Supabase PostgreSQL & Supabase Auth
+- **Security**: Supabase Row Level Security (RLS)
+- **Database Access**: Drizzle ORM (Schema definitions & migrations)
+- **Media Storage**: Cloudflare R2 Storage ($0 egress fees)
+- **Mobile Packaging**: Capacitor v8.4.2 (`@capacitor/android`, `@capacitor/ios`, `@capacitor/filesystem`)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Development Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. Clone & Install
+```bash
+git clone https://github.com/Buddha-Audio/buddha-audio.git
+cd buddha-audio
+npm install
+```
 
-## Deploy on Vercel
+### 2. Environment Configuration
+Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Available Scripts
+- `npm run dev`: Start Next.js development server at `http://localhost:3000`.
+- `npm run build`: Compile Web production build with full SSR/ISR.
+- `npm run build:mobile`: Compile Mobile static export build (`BUILD_TARGET=mobile`).
+- `npm run lint`: Run ESLint check.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🌿 Git & Collaboration Workflow
+
+### Primary Maintainers
+- **Aatish** (Lead Architect & Developer)
+- **Pallavi Bhagat** (Full-Stack Engineer & Collaborator)
+
+### Branch Structure
+- `main`: Protected production branch.
+- `develop`: Integration & staging branch.
+- `feature/*`: Short-lived feature branches.
+- `fix/*`: Bugfix branches.
+- `chore/*`: Tooling and documentation maintenance.
+
+---
+
+## 📜 Licensing Disclaimer
+
+- **Software Codebase**: MIT License (allows global community contribution and self-hosting).
+- **Educational Content Disclaimer**: Third-party Buddhist texts, translations, audio narrations, cover artwork, and media files are governed by separate content licenses (Public Domain, Creative Commons, or permissioned agreements) explicitly tracked per item in `content_licenses`.
