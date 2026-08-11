@@ -2,61 +2,55 @@
 
 ## Current Status Overview
 
-- **Current Phase**: Step 5 — Data Source Abstraction + Language Foundation + Settings — **COMPLETED**
-- **Next Milestone**: Phase 15 — Step 6 (Audio Engine Core Architecture) — **STOPPED / AWAITING INSTRUCTION**
+- **Current Phase**: Step 6 — Production Audio Engine & Player Architecture — **COMPLETED**
+- **Next Milestone**: Phase 15 — Step 7 (Comprehensive Responsive Verification) — **STOPPED / AWAITING INSTRUCTION**
 
 ---
 
-## Step 5 — Data Source Abstraction & Language Foundation Summary
+## Step 6 — Production Audio Engine Summary
 
-### 1. Repository Architecture & Data Source Abstraction (`src/lib/data/`)
+### 1. Audio Domain Models & Utilities (`src/types/audio.ts` & `src/lib/audio/`)
 
-- **Decoupled Data Layer**: Removed all direct UI imports of `demo-books.ts`, `demo-categories.ts`, `demo-teachings.ts`, `demo-meditations.ts`, and `demo-quotes.ts`.
-- **Domain Repositories**:
-  - `BooksRepository` & `DemoBooksRepository` (`src/features/books/data/books.repository.ts`)
-  - `CategoriesRepository` & `DemoCategoriesRepository` (`src/features/categories/data/categories.repository.ts`)
-  - `TeachingsRepository` & `DemoTeachingsRepository` (`src/features/teachings/data/teachings.repository.ts`)
-  - `MeditationRepository` & `DemoMeditationRepository` (`src/features/meditation/data/meditation.repository.ts`)
-  - `QuotesRepository` & `DemoQuotesRepository` (`src/features/quotes/data/quotes.repository.ts`)
-- **Repository Factory**: `RepositoryFactory` (`src/lib/data/repository-factory.ts`) instantiates demo repositories based on `CURRENT_DATA_SOURCE = "demo"`.
-- **Future Supabase Strategy**: Replacing demo data with real Supabase PostgreSQL queries in Phase 16 will require updating only the repository classes inside `RepositoryFactory` with zero UI component changes.
+- Domain models: `AudioTrack`, `AudioChapter`, `AudioSource`, `PlaybackState`, `RepeatMode`, `SleepTimerOption`.
+- `formatTime(seconds)` utility: Converts duration into `03:45` or `01:15:30` format, handling NaN/invalid bounds gracefully.
 
-### 2. i18n Multilingual System (English, Hindi, Marathi)
+### 2. Audio Engine Singleton (`src/lib/audio/audio-engine.ts`)
 
-- **Supported Languages**: English (`en`, default), Hindi (`hi`), Marathi (`mr`).
-- **Dictionaries**:
-  - `src/lib/i18n/dictionaries/en.ts`
-  - `src/lib/i18n/dictionaries/hi.ts` (Natural standard Hindi preserving authentic Pali Buddhist terms)
-  - `src/lib/i18n/dictionaries/mr.ts` (Natural standard Marathi preserving authentic Pali Buddhist terms)
-- **Persistence Store**: `useLanguageStore` (`src/stores/useLanguageStore.ts`) using Zustand `persist` middleware with `localStorage` key `buddha_audio_language`. Operates seamlessly across Web, PWA, and Capacitor WebViews.
-- **Decoupled UI vs. Content Language**: Application UI language operates independently from audio content item language metadata.
+- HTML audio element ownership isolated within singleton `AudioEngine`.
+- Race-condition cancellation token (`currentLoadId`) to ignore outdated load completions when switching tracks rapidly.
+- Event listeners for `timeupdate`, `durationchange`, `playing`, `pause`, `waiting`, `ended`, `error`.
 
-### 3. Settings & Profile Pages (`/settings` & `/profile`)
+### 3. Zustand Audio Store (`src/stores/useAudioStore.ts`)
 
-- **Settings Page (`src/app/settings/page.tsx`)**:
-  - General: Reactive language selection (English, Hindi, Marathi) with instant UI translation.
-  - Playback: Playback speed (1.0x), Auto Play Next (On), Sleep Timer (Off).
-  - Downloads: Download over Wi-Fi only (On), Download Quality (High MP3).
-  - About: Open-source mission description, GitHub link, version (v0.1.0), developer attribution (Aatish & Pallavi Bhagat).
-- **Profile Page (`src/app/profile/page.tsx`)**:
-  - Guest mode avatar and subtitle. Quick action links to Settings, Language Selection, Bookmarks, and Downloads.
+- Global store managing playback state, queue, track indexing, seek position, volume, playback rate (0.75x–2.0x), repeat mode ("off", "all", "one"), and sleep timer ("off", 15m, 30m, 45m, 60m, "end_of_chapter").
+- Narrow selectors to optimize rendering performance.
 
-### 4. Quality & Build Verification Results
+### 4. Audio Source Resolver & Media Session (`src/lib/audio/`)
+
+- `AudioSourceResolver`: Priority resolution (`local` downloaded file -> `r2` CDN -> `external` direct URL).
+- `MediaSessionManager`: Browser Media Session API integration setting metadata (title, artist, album, artwork) and action handlers for lock-screen, Bluetooth, and media keys.
+
+### 5. Upgraded Player Components (`src/features/player/components/`)
+
+- `MiniPlayer.tsx`: Upgraded to subscribe to `useAudioStore`. Compact bottom shell with progress bar, play/pause, 15s skip triggers, and expand button.
+- `FullPlayer.tsx`: Mobile-first full-screen modal featuring large artwork cover, track & chapter title, interactive progress slider, controls (previous, -15s, play/pause, +15s, next), playback speed selector, repeat mode toggle, sleep timer selector, and chapter list picker.
+
+### 6. Quality & Build Verification Results
 
 - **ESLint (`npm run lint`)**: ✅ **PASSED** (0 errors, 0 warnings)
 - **TypeScript (`npm run typecheck`)**: ✅ **PASSED** (0 errors)
 - **Prettier (`npm run format:check`)**: ✅ **PASSED** (100% compliant)
-- **Web Build Target (`npm run build`)**: ✅ **PASSED** (Compiled successfully in 7.2s)
-- **Mobile Export Target (`npm run build:mobile`)**: ✅ **PASSED** (Compiled successfully in 6.7s)
+- **Web Build Target (`npm run build`)**: ✅ **PASSED** (Compiled successfully in 6.7s)
+- **Mobile Export Target (`npm run build:mobile`)**: ✅ **PASSED** (Compiled successfully in 8.2s)
 
-### 5. Git & Remote Status
+### 7. Git & Remote Status
 
-- **Git Branch**: `feature/settings-i18n`
+- **Git Branch**: `feature/audio-engine`
 - **Commit Hash**: Latest push
-- **Remote Push**: ✅ **PUSHED** (`origin/feature/settings-i18n`)
+- **Remote Push**: ✅ **PUSHED** (`origin/feature/audio-engine`)
 
 ---
 
 ## Exact Next Step
 
-Awaiting user instructions for Phase 15 — Step 6. Do NOT proceed until explicit authorization is given.
+Awaiting user functional review on `http://localhost:3000`. Do NOT proceed to Step 7 until explicit instruction is received.

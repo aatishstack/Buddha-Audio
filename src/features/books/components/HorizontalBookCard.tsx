@@ -5,6 +5,11 @@ import { CoverImage } from "./CoverImage";
 import { Badge } from "@/components/ui/Badge";
 import { PlayButton } from "@/components/ui/PlayButton";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { useAudioStore } from "@/stores/useAudioStore";
+import {
+  DEMO_AUDIO_TRACKS,
+  DEFAULT_DEMO_TRACK,
+} from "@/features/player/data/demo-audio";
 
 export interface HorizontalBookCardProps {
   id: string;
@@ -30,66 +35,102 @@ export const HorizontalBookCard: React.FC<HorizontalBookCardProps> = ({
   categoryName,
   durationFormatted,
   progressPercentage,
-  isPlaying = false,
+  isPlaying: isPlayingProp,
   onPlayClick,
   onCardClick,
   className = "",
 }) => {
+  const currentTrack = useAudioStore((s) => s.currentTrack);
+  const playbackState = useAudioStore((s) => s.playbackState);
+  const playTrack = useAudioStore((s) => s.playTrack);
+  const togglePlayPause = useAudioStore((s) => s.togglePlayPause);
+
+  const isCurrent = currentTrack?.id === id;
+  const isPlaying =
+    isPlayingProp !== undefined
+      ? isPlayingProp
+      : isCurrent && playbackState === "playing";
+
+  const handlePlayToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onPlayClick) {
+      onPlayClick(id);
+      return;
+    }
+
+    if (isCurrent) {
+      togglePlayPause();
+    } else {
+      const demoTrack = DEMO_AUDIO_TRACKS[id] || {
+        ...DEFAULT_DEMO_TRACK,
+        id,
+        title,
+        artist: authorName || "Buddha Audio",
+        narrator: narratorName,
+        categoryName: categoryName || "Audiobook",
+      };
+      playTrack(demoTrack);
+    }
+  };
+
   return (
     <div
       onClick={() => onCardClick?.(id)}
-      className={`group flex items-center gap-3.5 p-3 rounded-2xl bg-parchment-subtle border border-border-subtle hover:border-amber-700/30 transition-all cursor-pointer ${className}`}
+      className={`group relative flex items-center justify-between gap-4 p-3 rounded-2xl bg-parchment-subtle border border-border-subtle hover:border-amber-300/80 transition-all duration-200 cursor-pointer select-none ${className}`}
     >
-      <CoverImage
-        src={coverImageUrl}
-        alt={title}
-        title={title}
-        size="sm"
-        className="w-16 sm:w-20"
-      />
+      {/* Left: Cover & Info */}
+      <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+        <CoverImage
+          src={coverImageUrl}
+          alt={title}
+          title={title}
+          size="md"
+          className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 shadow-xs"
+        />
 
-      <div className="flex-1 min-w-0">
-        {categoryName && (
-          <div className="mb-1">
-            <Badge variant="saffron" size="sm">
-              {categoryName}
-            </Badge>
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex items-center gap-2">
+            {categoryName && (
+              <Badge variant="saffron" size="sm">
+                {categoryName}
+              </Badge>
+            )}
+            {durationFormatted && (
+              <span className="text-[11px] text-stone-500 font-mono hidden sm:inline">
+                {durationFormatted}
+              </span>
+            )}
           </div>
-        )}
 
-        <h4 className="text-sm font-serif font-medium text-charcoal group-hover:text-saffron transition-colors truncate">
-          {title}
-        </h4>
+          <h4 className="text-sm sm:text-base font-serif font-semibold text-charcoal group-hover:text-saffron transition-colors truncate">
+            {title}
+          </h4>
 
-        <div className="text-xs text-charcoal-muted truncate mt-0.5">
-          {authorName && <span>{authorName}</span>}
-          {narratorName && (
-            <span className="opacity-80"> • Narrated by {narratorName}</span>
+          {authorName && (
+            <p className="text-xs text-charcoal-muted truncate">
+              {authorName}
+              {narratorName ? ` • ${narratorName}` : ""}
+            </p>
+          )}
+
+          {progressPercentage !== undefined && (
+            <div className="pt-1 max-w-xs">
+              <ProgressBar
+                progressPercentage={progressPercentage}
+                height="sm"
+              />
+            </div>
           )}
         </div>
-
-        {typeof progressPercentage === "number" && progressPercentage > 0 && (
-          <div className="mt-2 max-w-xs">
-            <ProgressBar progressPercentage={progressPercentage} height="sm" />
-          </div>
-        )}
-
-        {durationFormatted && (
-          <span className="text-[11px] text-stone-500 mt-1 inline-block font-mono">
-            {durationFormatted}
-          </span>
-        )}
       </div>
 
+      {/* Right: Play Button */}
       <div className="shrink-0">
         <PlayButton
-          size="sm"
+          size="md"
           isPlaying={isPlaying}
           ariaLabel={`Play ${title}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onPlayClick?.(id);
-          }}
+          onClick={handlePlayToggle}
         />
       </div>
     </div>

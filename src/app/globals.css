@@ -1,28 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #FDFBF7;
-  --foreground: #1C1917;
-  --surface-parchment: #FDFBF7;
-  --surface-parchment-subtle: #F8F4EC;
-  --text-charcoal: #1C1917;
-  --text-charcoal-muted: #57534E;
-  --accent-saffron: #D97706;
-  --accent-saffron-light: #FEF3C7;
-  --border-subtle: #E7E5E4;
+  --background: #fdfbf7;
+  --foreground: #1c1917;
+  --surface-parchment: #fdfbf7;
+  --surface-parchment-subtle: #f8f4ec;
+  --text-charcoal: #1c1917;
+  --text-charcoal-muted: #57534e;
+  --accent-saffron: #d97706;
+  --accent-saffron-light: #fef3c7;
+  --border-subtle: #e7e5e4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-parchment: #FDFBF7;
-  --color-parchment-subtle: #F8F4EC;
-  --color-charcoal: #1C1917;
-  --color-charcoal-muted: #57534E;
-  --color-saffron: #D97706;
-  --color-saffron-light: #FEF3C7;
-  --color-border-subtle: #E7E5E4;
+  --color-parchment: #fdfbf7;
+  --color-parchment-subtle: #f8f4ec;
+  --color-charcoal: #1c1917;
+  --color-charcoal-muted: #57534e;
+  --color-saffron: #d97706;
+  --color-saffron-light: #fef3c7;
+  --color-border-subtle: #e7e5e4;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }

@@ -4,6 +4,11 @@ import * as React from "react";
 import { CoverImage } from "./CoverImage";
 import { Badge } from "@/components/ui/Badge";
 import { PlayButton } from "@/components/ui/PlayButton";
+import { useAudioStore } from "@/stores/useAudioStore";
+import {
+  DEMO_AUDIO_TRACKS,
+  DEFAULT_DEMO_TRACK,
+} from "@/features/player/data/demo-audio";
 
 export interface BookCardProps {
   id: string;
@@ -25,11 +30,43 @@ export const BookCard: React.FC<BookCardProps> = ({
   coverImageUrl,
   categoryName,
   durationFormatted,
-  isPlaying = false,
+  isPlaying: isPlayingProp,
   onPlayClick,
   onCardClick,
   className = "",
 }) => {
+  const currentTrack = useAudioStore((s) => s.currentTrack);
+  const playbackState = useAudioStore((s) => s.playbackState);
+  const playTrack = useAudioStore((s) => s.playTrack);
+  const togglePlayPause = useAudioStore((s) => s.togglePlayPause);
+
+  const isCurrent = currentTrack?.id === id;
+  const isPlaying =
+    isPlayingProp !== undefined
+      ? isPlayingProp
+      : isCurrent && playbackState === "playing";
+
+  const handlePlayToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onPlayClick) {
+      onPlayClick(id);
+      return;
+    }
+
+    if (isCurrent) {
+      togglePlayPause();
+    } else {
+      const demoTrack = DEMO_AUDIO_TRACKS[id] || {
+        ...DEFAULT_DEMO_TRACK,
+        id,
+        title,
+        artist: authorName || "Buddha Audio",
+        categoryName: categoryName || "Audiobook",
+      };
+      playTrack(demoTrack);
+    }
+  };
+
   return (
     <div
       onClick={() => onCardClick?.(id)}
@@ -48,10 +85,7 @@ export const BookCard: React.FC<BookCardProps> = ({
             size="sm"
             isPlaying={isPlaying}
             ariaLabel={`Play ${title}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onPlayClick?.(id);
-            }}
+            onClick={handlePlayToggle}
           />
         </div>
       </div>

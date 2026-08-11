@@ -55,3 +55,10 @@
 - **Context**: Support initial core languages (English, Hindi, Marathi) for Buddhist practitioners in India and globally.
 - **Decision**: Implemented client-side Zustand language store (`useLanguageStore`) with `localStorage` persistence (`buddha_audio_language`) compatible with Web, PWA, and Capacitor WebViews. Added standard, natural Hindi (`hi`) and Marathi (`mr`) dictionaries preserving authentic Pali Buddhist terms.
 - **Consequences**: Reactive language switching across all navigation bars, home sections, settings, and profile screens.
+
+## ADR-009: Audio Engine Separation from UI
+
+- **Status**: Approved (August 2026 Step 6)
+- **Context**: React UI components must never directly instantiate, manipulate, or own `HTMLAudioElement`.
+- **Decision**: HTML audio element ownership is isolated strictly within the singleton `AudioEngine` (`src/lib/audio/audio-engine.ts`). React UI components communicate exclusively via `useAudioStore` (`src/stores/useAudioStore.ts`). Audio sources are resolved dynamically via `AudioSourceResolver` supporting local files, Cloudflare R2, and external direct audio URLs.
+- **Consequences**: Zero duplicate audio instances, clean MediaSession lock-screen controls, race-condition cancellation tokens, and full-screen modal/mini-player sync across all devices.
