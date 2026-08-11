@@ -45,6 +45,7 @@ Next.js 16.2.11 (Active LTS) ──┤
 ## 🚀 Development Setup
 
 ### 1. Clone & Install
+
 ```bash
 git clone https://github.com/Buddha-Audio/buddha-audio.git
 cd buddha-audio
@@ -52,12 +53,15 @@ npm install
 ```
 
 ### 2. Environment Configuration
+
 Copy `.env.example` to `.env.local`:
+
 ```bash
 cp .env.example .env.local
 ```
 
 ### 3. Available Scripts
+
 - `npm run dev`: Start Next.js development server at `http://localhost:3000`.
 - `npm run build`: Compile Web production build with full SSR/ISR.
 - `npm run build:mobile`: Compile Mobile static export build (`BUILD_TARGET=mobile`).
@@ -68,10 +72,12 @@ cp .env.example .env.local
 ## 🌿 Git & Collaboration Workflow
 
 ### Primary Maintainers
+
 - **Aatish** (Lead Architect & Developer)
 - **Pallavi Bhagat** (Full-Stack Engineer & Collaborator)
 
 ### Branch Structure
+
 - `main`: Protected production branch.
 - `develop`: Integration & staging branch.
 - `feature/*`: Short-lived feature branches.

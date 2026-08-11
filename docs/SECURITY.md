@@ -1,11 +1,13 @@
 # Buddha Audio — Security Architecture & Guidelines
 
 ## 1. Overview
+
 Buddha Audio handles public spiritual content as well as private user listening history, bookmarks, and admin CMS management. Security must be strictly built into every layer.
 
 ---
 
 ## 2. Row Level Security (RLS) Strategy
+
 All PostgreSQL tables in Supabase operate under mandatory Row Level Security policies:
 
 - **Public Read Access**: `books`, `chapters`, `audio_sources`, `authors`, `narrators`, `categories`, `articles`, `quotes`, `content_licenses` are readable by anyone (guests & authenticated users) where `is_published = true`.
@@ -15,6 +17,7 @@ All PostgreSQL tables in Supabase operate under mandatory Row Level Security pol
 ---
 
 ## 3. Data & API Protection Guidelines
+
 1. **Zero Secret Leaks**: `SUPABASE_SERVICE_ROLE_KEY` and `R2_SECRET_ACCESS_KEY` MUST NEVER be exposed in client bundles or public environment variables (`NEXT_PUBLIC_*`).
 2. **Input Validation**: All API routes and server actions use **Zod** schema validation to parse body payloads, query params, and headers.
 3. **XSS Prevention**: HTML/Markdown rendering for articles uses `DOMPurify` to sanitize untrusted input before rendering.
