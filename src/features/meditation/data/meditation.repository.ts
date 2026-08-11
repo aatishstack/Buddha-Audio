@@ -1,5 +1,5 @@
 import { Meditation } from "@/types";
-import { DEMO_MEDITATIONS } from "./demo-meditations";
+import { REAL_MEDITATIONS } from "@/lib/data/public/real-meditations";
 
 export interface MeditationRepository {
   getGuidedMeditations(): Promise<Meditation[]>;
@@ -7,6 +7,6 @@ export interface MeditationRepository {
 
 export class DemoMeditationRepository implements MeditationRepository {
   async getGuidedMeditations(): Promise<Meditation[]> {
-    return DEMO_MEDITATIONS;
+    return REAL_MEDITATIONS;
   }
 }

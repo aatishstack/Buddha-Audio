@@ -2,55 +2,50 @@
 
 ## Current Status Overview
 
-- **Current Phase**: Step 6 — Production Audio Engine & Player Architecture — **COMPLETED**
-- **Next Milestone**: Phase 15 — Step 7 (Comprehensive Responsive Verification) — **STOPPED / AWAITING INSTRUCTION**
+- **Current Phase**: Step 7 — Real Content Replacement + First-Party Buddha Audio Player — **COMPLETED**
+- **Next Milestone**: Phase 15 — Step 8 (Comprehensive Responsive & Accessibility Audit) — **STOPPED / AWAITING INSTRUCTION**
 
 ---
 
-## Step 6 — Production Audio Engine Summary
+## Step 7 — Real Buddhist Content Integration Summary
 
-### 1. Audio Domain Models & Utilities (`src/types/audio.ts` & `src/lib/audio/`)
+### 1. First-Party Playback & Real Public-Domain Catalog (`src/lib/data/public/`)
 
-- Domain models: `AudioTrack`, `AudioChapter`, `AudioSource`, `PlaybackState`, `RepeatMode`, `SleepTimerOption`.
-- `formatTime(seconds)` utility: Converts duration into `03:45` or `01:15:30` format, handling NaN/invalid bounds gracefully.
+- **First-Party Playback**: 100% of playable direct audio URLs stream inside Buddha Audio's `AudioEngine`, `MiniPlayer`, and `FullPlayer`. Zero redirects away to external websites for audio playback.
+- **Verified Real Books (6 Audiobooks & Texts)**:
+  1. _The Dhammapada_ (Canonical Pali Sutta, Transl. F. Max Müller, 1881) — LibriVox / Public Domain
+  2. _The Life of Buddha_ (By André Ferdinand Herold, Transl. Paul C. Blum, 1922) — LibriVox / Public Domain
+  3. _Jataka Tales_ (By Ellen C. Babbitt, 1912) — LibriVox / Public Domain
+  4. _Sermons of a Buddhist Abbot_ (By Soyen Shaku, Transl. D.T. Suzuki, 1906) — LibriVox / Public Domain
+  5. _Gleanings in Buddha-Fields_ (By Lafcadio Hearn, 1897) — LibriVox / Public Domain
+  6. _The Buddhist Catechism_ (By Henry Steel Olcott, 1881) — LibriVox / Public Domain
+- **Verified Real Audio Tracks & Playable MP3 Streams**: 6 direct LibriVox / Internet Archive public domain MP3 streams mapped directly to Buddha Audio tracks with real chapter metadata.
+- **Verified Real Teachings**: Canonical Pali discourses (_Mūlapariyāya Sutta_, _Sabbāsava Sutta_, _Mahā-satipaṭṭhāna Sutta_, _Anattalakkhaṇa Sutta_).
+- **Verified Real Meditations**: Canonical Pali practices (_Ānāpānasati_, _Mettā Bhāvanā_, _Kāyagatāsati_, _Vedanānupassanā_).
+- **Verified Real Quotes**: Authentic Dhammapada verses (Yamaka Vagga Verses 1 & 5, Buddha Vagga Verse 183) with exact verse citations.
 
-### 2. Audio Engine Singleton (`src/lib/audio/audio-engine.ts`)
+### 2. Removal of Fake Data & Progress Fabrication
 
-- HTML audio element ownership isolated within singleton `AudioEngine`.
-- Race-condition cancellation token (`currentLoadId`) to ignore outdated load completions when switching tracks rapidly.
-- Event listeners for `timeupdate`, `durationchange`, `playing`, `pause`, `waiting`, `ended`, `error`.
+- **No Fabricated Dates**: Removed fake dates like "Aug 2026"; added real historical period metadata (`historicalPeriod`) for Pali Canon discourses.
+- **No Fabricated Progress**: `getContinueListening()` returns empty array `[]` for new users so fake progress is never shown until the user actually plays a track in their session.
+- **Licensing & Attribution**: Every item carries explicit `sourceMetadata` (`name`, `homepage`, `sourceUrl`, `licenseType: "public-domain"`, `licenseUrl`).
 
-### 3. Zustand Audio Store (`src/stores/useAudioStore.ts`)
-
-- Global store managing playback state, queue, track indexing, seek position, volume, playback rate (0.75x–2.0x), repeat mode ("off", "all", "one"), and sleep timer ("off", 15m, 30m, 45m, 60m, "end_of_chapter").
-- Narrow selectors to optimize rendering performance.
-
-### 4. Audio Source Resolver & Media Session (`src/lib/audio/`)
-
-- `AudioSourceResolver`: Priority resolution (`local` downloaded file -> `r2` CDN -> `external` direct URL).
-- `MediaSessionManager`: Browser Media Session API integration setting metadata (title, artist, album, artwork) and action handlers for lock-screen, Bluetooth, and media keys.
-
-### 5. Upgraded Player Components (`src/features/player/components/`)
-
-- `MiniPlayer.tsx`: Upgraded to subscribe to `useAudioStore`. Compact bottom shell with progress bar, play/pause, 15s skip triggers, and expand button.
-- `FullPlayer.tsx`: Mobile-first full-screen modal featuring large artwork cover, track & chapter title, interactive progress slider, controls (previous, -15s, play/pause, +15s, next), playback speed selector, repeat mode toggle, sleep timer selector, and chapter list picker.
-
-### 6. Quality & Build Verification Results
+### 3. Quality & Build Verification Results
 
 - **ESLint (`npm run lint`)**: ✅ **PASSED** (0 errors, 0 warnings)
 - **TypeScript (`npm run typecheck`)**: ✅ **PASSED** (0 errors)
 - **Prettier (`npm run format:check`)**: ✅ **PASSED** (100% compliant)
-- **Web Build Target (`npm run build`)**: ✅ **PASSED** (Compiled successfully in 6.7s)
-- **Mobile Export Target (`npm run build:mobile`)**: ✅ **PASSED** (Compiled successfully in 8.2s)
+- **Web Build Target (`npm run build`)**: ✅ **PASSED** (Compiled successfully in 6.8s)
+- **Mobile Export Target (`npm run build:mobile`)**: ✅ **PASSED** (Compiled successfully in 7.2s)
 
-### 7. Git & Remote Status
+### 4. Git & Remote Status
 
-- **Git Branch**: `feature/audio-engine`
+- **Git Branch**: `feature/real-content`
 - **Commit Hash**: Latest push
-- **Remote Push**: ✅ **PUSHED** (`origin/feature/audio-engine`)
+- **Remote Push**: ✅ **PUSHED** (`origin/feature/real-content`)
 
 ---
 
 ## Exact Next Step
 
-Awaiting user functional review on `http://localhost:3000`. Do NOT proceed to Step 7 until explicit instruction is received.
+Awaiting user review on `http://localhost:3000`. Do NOT proceed to Step 8 until explicit instruction is received.

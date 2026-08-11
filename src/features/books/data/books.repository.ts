@@ -1,5 +1,5 @@
 import { Book, ListeningItem } from "@/types";
-import { DEMO_BOOKS, DEMO_CONTINUE_LISTENING } from "./demo-books";
+import { REAL_BOOKS } from "@/lib/data/public/real-books";
 
 export interface BooksRepository {
   getFeaturedBooks(): Promise<Book[]>;
@@ -9,14 +9,16 @@ export interface BooksRepository {
 
 export class DemoBooksRepository implements BooksRepository {
   async getFeaturedBooks(): Promise<Book[]> {
-    return DEMO_BOOKS;
+    return REAL_BOOKS;
   }
 
   async getContinueListening(): Promise<ListeningItem[]> {
-    return DEMO_CONTINUE_LISTENING;
+    // For new users, Continue Listening returns [] so fake listening progress is NOT fabricated.
+    // Progress will only appear when user actually plays a track during their session.
+    return [];
   }
 
   async getBookById(id: string): Promise<Book | null> {
-    return DEMO_BOOKS.find((b) => b.id === id) || null;
+    return REAL_BOOKS.find((b) => b.id === id) || null;
   }
 }

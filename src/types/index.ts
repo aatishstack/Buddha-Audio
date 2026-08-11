@@ -1,14 +1,36 @@
+export type LicenseType =
+  | "public-domain"
+  | "cc0"
+  | "cc-by"
+  | "cc-by-sa"
+  | "permission-granted"
+  | "external-reference-only";
+
+export interface ContentSource {
+  id: string;
+  name: string; // e.g. "LibriVox", "Internet Archive", "Wikimedia Commons"
+  homepage: string;
+  sourceUrl: string;
+  licenseType: LicenseType;
+  licenseUrl: string;
+  usageNotes?: string;
+}
+
 export interface Book {
   id: string;
   title: string;
   authorName: string;
+  translatorName?: string;
   narratorName?: string;
   categoryName: string;
   coverImageUrl?: string | null;
   durationFormatted: string;
-  description?: string;
-  isFeatured?: boolean;
+  description: string;
+  language: string; // e.g. "English"
+  originalLanguage?: string; // e.g. "Pali", "Sanskrit", "French"
   publishYear?: number;
+  sourceMetadata: ContentSource;
+  isFeatured?: boolean;
 }
 
 export interface Category {
@@ -26,7 +48,8 @@ export interface Teaching {
   teacherName: string;
   categoryName: string;
   durationFormatted: string;
-  publishedDate: string;
+  historicalPeriod?: string; // e.g. "Early Pali Canon", "Thai Forest Tradition"
+  sourceMetadata: ContentSource;
 }
 
 export interface Meditation {
@@ -35,14 +58,17 @@ export interface Meditation {
   guideName: string;
   durationFormatted: string;
   level: "Beginner" | "Intermediate" | "Advanced";
+  technique: string; // e.g. "Anapanasati", "Vipassana", "Metta Bhavana"
+  sourceMetadata: ContentSource;
 }
 
 export interface Quote {
   id: string;
   text: string;
   author: string;
-  source: string;
+  sourceTitle: string;
   verseNumber?: string;
+  sourceUrl?: string;
 }
 
 export interface ListeningItem {

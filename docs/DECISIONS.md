@@ -62,3 +62,10 @@
 - **Context**: React UI components must never directly instantiate, manipulate, or own `HTMLAudioElement`.
 - **Decision**: HTML audio element ownership is isolated strictly within the singleton `AudioEngine` (`src/lib/audio/audio-engine.ts`). React UI components communicate exclusively via `useAudioStore` (`src/stores/useAudioStore.ts`). Audio sources are resolved dynamically via `AudioSourceResolver` supporting local files, Cloudflare R2, and external direct audio URLs.
 - **Consequences**: Zero duplicate audio instances, clean MediaSession lock-screen controls, race-condition cancellation tokens, and full-screen modal/mini-player sync across all devices.
+
+## ADR-010: First-Party Playback with Source-Backed Content
+
+- **Status**: Approved (August 2026 Step 7)
+- **Context**: Buddha Audio must own the product playback experience (`MiniPlayer`, `FullPlayer`, `AudioEngine`), streaming legally usable direct audio URLs without redirecting users away to third-party web pages.
+- **Decision**: Sourced real public domain Buddhist books, suttas, and audio tracks from LibriVox and Internet Archive. All direct playable MP3 streams play inside Buddha Audio's existing `AudioEngine`. Every catalog item includes explicit source metadata (`sourceName`, `sourceUrl`, `licenseType`, `licenseUrl`). New users see no fabricated listening progress until they actually play audio.
+- **Consequences**: Authentic, production-grade Buddhist catalog with 100% in-app audio streaming.

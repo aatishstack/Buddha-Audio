@@ -1,5 +1,5 @@
 import { Teaching } from "@/types";
-import { DEMO_TEACHINGS } from "./demo-teachings";
+import { REAL_TEACHINGS } from "@/lib/data/public/real-teachings";
 
 export interface TeachingsRepository {
   getRecentTeachings(): Promise<Teaching[]>;
@@ -7,6 +7,6 @@ export interface TeachingsRepository {
 
 export class DemoTeachingsRepository implements TeachingsRepository {
   async getRecentTeachings(): Promise<Teaching[]> {
-    return DEMO_TEACHINGS;
+    return REAL_TEACHINGS;
   }
 }

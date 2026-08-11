@@ -65,9 +65,11 @@ export const RecentTeachingsSection: React.FC = () => {
                     <Badge variant="saffron" size="sm">
                       {item.categoryName}
                     </Badge>
-                    <span className="text-[11px] text-stone-500 font-mono hidden sm:inline">
-                      {item.publishedDate}
-                    </span>
+                    {item.historicalPeriod && (
+                      <span className="text-[11px] text-stone-500 font-mono hidden sm:inline">
+                        {item.historicalPeriod}
+                      </span>
+                    )}
                   </div>
                   <h4 className="text-sm sm:text-base font-serif font-semibold text-charcoal group-hover:text-saffron transition-colors truncate">
                     {item.title}
