@@ -1,92 +1,240 @@
-# Buddha Audio — Global Buddhist Knowledge & Audio Platform
+# Buddha Audio
 
-> **Buddha Audio** is a serene, open-source Buddhist knowledge and audio platform engineered for the global Buddhist community across Web, PWA, Android, and iOS.
-
----
-
-## 🌟 Overview & Product Purpose
-
-Buddha Audio brings together Buddhist audiobooks, Dhamma teachings, Sutta recitations, guided meditations, inspirational stories (including Jataka tales), articles, and quotes into a unified, distraction-free digital sanctuary.
-
-Designed with warm parchment surfaces (`#FDFBF7`), deep charcoal typography (`#1C1917`), and subtle saffron accents (`#D97706`), the platform provides a calm space for Monastics, lay practitioners, daily meditators, and scholars worldwide.
+> An open-source Buddhist knowledge and audio platform engineered for the global community, providing a calm, distraction-free listening experience across Web, PWA, Android, and iOS.
 
 ---
 
-## 🛠️ Architecture Overview
+## 🎯 Mission & Product Purpose
 
-Buddha Audio is architected with a **Dual-Target Build System**:
+Buddha Audio is designed to unite Buddhist audiobooks, Dhamma teachings, canonical Sutta recitations, guided meditations, inspirational Buddhist literature, articles, and daily quotes into a peaceful digital sanctuary.
+
+### Core Objectives:
+
+- **Buddhist Audiobooks**: Full public-domain audiobook catalog with verified sources.
+- **Dhamma Teachings & Suttas**: Curated spiritual discourses and canonical Pali suttas.
+- **Meditation & Stories**: Guided meditation sessions and classic Jataka tales.
+- **Multilingual Access**: Multilingual UI supporting English, Hindi, and Marathi.
+- **Calm Listening Experience**: Serene visual aesthetics (warm parchment `#FDFBF7`, deep charcoal `#1C1917`, saffron accents `#D97706`) paired with an intuitive audio player.
+
+---
+
+## 🚦 Project Status
+
+**Current Status**: **Early Development / MVP**
+
+> [!NOTE]
+> Buddha Audio is currently in early MVP status. Audio engine architecture, responsive UI components, real public-domain catalog abstractions, and multilingual settings are active. Database persistence (Supabase) and cloud media hosting (R2) are planned for future backend phases.
+
+---
+
+## ✨ Available Features
+
+- **Responsive Web UI**: Fluid, mobile-first design adapting seamlessly from mobile to desktop.
+- **Real Buddhist Catalog**: 6 verified public-domain works with accurate source and licensing metadata.
+- **Audio Engine & Player**: Singleton `AudioEngine` powering persistent `MiniPlayer` and expandable `FullPlayer`.
+- **Media Session API Integration**: System lock-screen and notification bar controls.
+- **Multilingual UI**: Seamless switching between English, Hindi, and Marathi UI translations.
+- **User Settings & Profile**: Configurable playback speed, sleep timer, auto-play options, and user preferences.
+- **Data Repository Abstraction**: Modular data provider architecture separating UI from content data sources.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer                   | Technology           | Version    | Purpose / Status                                                                        |
+| :---------------------- | :------------------- | :--------- | :-------------------------------------------------------------------------------------- |
+| **Framework**           | Next.js (App Router) | `16.2.11`  | Core React framework (SSR / Static export)                                              |
+| **UI Library**          | React                | `19.2.4`   | Component UI rendering                                                                  |
+| **Language**            | TypeScript           | `^5`       | Strict static typing (0 errors)                                                         |
+| **Styling**             | Tailwind CSS         | `^4`       | Design token system & utility styling                                                   |
+| **Icons**               | Lucide React         | `^1.31.0`  | UI icon set                                                                             |
+| **Animations**          | Framer Motion        | `^13.1.0`  | Motion transitions & player drawers                                                     |
+| **State Management**    | Zustand              | `^5.0.14`  | Audio engine & UI preferences state                                                     |
+| **Data Fetching**       | TanStack React Query | `^5.101.4` | Client-side query caching                                                               |
+| **Mobile Runtime**      | Capacitor            | `^8.4.2`   | Android & iOS native bridge (`@capacitor/core`, `@capacitor/android`, `@capacitor/ios`) |
+| **Database SDK**        | Supabase JS          | `^2.112.3` | Database & Auth client (**NOT CONNECTED / PLANNED**)                                    |
+| **ORM**                 | Drizzle ORM          | `^0.45.2`  | Database schema & query builder (**NOT CONNECTED / PLANNED**)                           |
+| **Cloud Media Storage** | Cloudflare R2        | N/A        | High-performance media storage (**NOT CONFIGURED / PLANNED**)                           |
+
+---
+
+## 🏗️ System Architecture
 
 ```text
-                               ┌──► Web Target (Vercel) ──► SSR / ISR / SEO / Metadata
-Next.js 16.2.11 (Active LTS) ──┤
-                               └──► Mobile Target (Capacitor 8.4.2) ──► Static Export ──► Android / iOS
+Web Target:
+Next.js (App Router) ──► UI Components ──► Repository Layer ──► Content Provider
+
+Audio Engine:
+UI (MiniPlayer / FullPlayer) ──► Zustand Store ──► AudioEngine Singleton ──► AudioSourceResolver ──► Direct Playable Audio Stream
+
+Mobile Target:
+Next.js (Static Export `BUILD_TARGET=mobile`) ──► Capacitor Bridge ──► Android / iOS Native WebViews
 ```
 
-- **Web Application Target**: Deployed on Vercel with full Server-Side Rendering (SSR), Incremental Static Regeneration (ISR), dynamic OpenGraph tags, and search engine optimization (SEO).
-- **Mobile Application Target**: Packaged natively via Capacitor v8.4.2 into Android and iOS WebViews, utilizing client-side data fetching via Supabase Client SDK and TanStack Query.
-- **Source-First Audio Resolver**: Streams external direct legally-usable audio URLs first, fallback URLs second, and Cloudflare R2 only when self-hosting is required.
+---
+
+## 📁 Directory Structure
+
+```text
+buddha-audio/
+├── src/
+│   ├── app/          # Next.js App Router routes (/settings, /profile, /design-preview)
+│   ├── components/   # Reusable UI primitives (Button, Card, Badge, ProgressBar, etc.)
+│   ├── features/     # Feature-oriented modules (player, books, categories, search, etc.)
+│   ├── lib/          # Core utilities, AudioEngine, AudioSourceResolver, and repositories
+│   ├── stores/       # Zustand state stores (useAudioStore, useLanguageStore)
+│   ├── types/        # TypeScript interfaces (audio, book, category, settings)
+│   └── config/       # Design system tokens and app configuration
+└── docs/             # Implementation status & verification documentation
+```
 
 ---
 
-## 🔬 Tech Stack Summary
+## 💻 Local Installation & Setup
 
-- **Framework**: Next.js v16.2.11 (App Router, TypeScript strict mode)
-- **Styling**: Tailwind CSS & Lucide Icons
-- **Client State**: Zustand (Global Audio Engine)
-- **Server State**: TanStack React Query
-- **Database & Auth**: Supabase PostgreSQL & Supabase Auth
-- **Security**: Supabase Row Level Security (RLS)
-- **Database Access**: Drizzle ORM (Schema definitions & migrations)
-- **Media Storage**: Cloudflare R2 Storage ($0 egress fees)
-- **Mobile Packaging**: Capacitor v8.4.2 (`@capacitor/android`, `@capacitor/ios`, `@capacitor/filesystem`)
+### Prerequisites
 
----
+- **Node.js**: v18.0.0 or higher
+- **npm**: v9.0.0 or higher
+- **Git**
 
-## 🚀 Development Setup
-
-### 1. Clone & Install
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/Buddha-Audio/buddha-audio.git
-cd buddha-audio
+git clone https://github.com/aatishstack/Buddha-Audio.git
+cd Buddha-Audio
+```
+
+### 2. Install Dependencies
+
+```bash
 npm install
 ```
 
-### 2. Environment Configuration
+### 3. Environment Configuration
 
-Copy `.env.example` to `.env.local`:
+Create a local environment configuration file:
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+**macOS / Linux:**
 
 ```bash
 cp .env.example .env.local
 ```
 
-### 3. Available Scripts
+---
 
-- `npm run dev`: Start Next.js development server at `http://localhost:3000`.
-- `npm run build`: Compile Web production build with full SSR/ISR.
+## 🏃 Running Locally
+
+Start the Next.js development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🧪 Quality & Build Commands
+
+- `npm run lint`: Run ESLint analysis across the codebase.
+- `npm run typecheck`: Perform strict TypeScript type checking without emitting files.
+- `npm run format`: Format all codebase files with Prettier.
+- `npm run format:check`: Validate Prettier code style compliance.
+- `npm run build`: Compile Web production build (SSR/ISR).
 - `npm run build:mobile`: Compile Mobile static export build (`BUILD_TARGET=mobile`).
-- `npm run lint`: Run ESLint check.
+
+---
+
+## 📱 Mobile Native Support (Capacitor)
+
+Capacitor v8.4.2 packages are installed (`@capacitor/core`, `@capacitor/android`, `@capacitor/ios`, `@capacitor/filesystem`).
+The project includes a dedicated mobile static export script (`npm run build:mobile`). Native Android and iOS platform directories will be initialized in upcoming mobile deployment phases.
+
+---
+
+## 🔒 Environment Variables & Security
+
+- Environment configurations are managed via `.env.example`.
+- `.env.local` contains machine-specific environment settings and is ignored by Git.
+- **Security Rule**: API keys, service-role secret keys, R2 tokens, and database credentials must never be committed to Git. See `SECURITY.md` for guidelines.
+
+---
+
+## 📜 Content Sourcing & Licensing
+
+All Buddhist audiobooks and literature included in Buddha Audio are source-backed from verified public-domain repositories (LibriVox, Internet Archive, Wikimedia Commons).
+
+Each catalog entry explicitly tracks:
+
+- `source`: Source provider name (e.g. LibriVox)
+- `sourceUrl`: Webpage URL of the source material
+- `license`: Content license identifier (e.g. Public Domain)
+- `licenseUrl`: Official license specification link
+- `attribution`: Author, translator, and narrator attribution
+
+> [!IMPORTANT]
+> The MIT license of this repository applies exclusively to the software code. Third-party Buddhist texts and audio recordings remain subject to their respective individual content licenses.
+
+---
+
+## 🎵 Audio Architecture
+
+Audio playback is managed by a client-side singleton `AudioEngine` (`src/lib/audio/audio-engine.ts`), isolated from React render loops.
+
+- **State Control**: `useAudioStore` manages global audio player state, queue position, speed, and volume.
+- **Source Resolution**: `AudioSourceResolver` resolves local downloaded files, CDN endpoints, or external direct audio streams.
+- **Source-Only Fallback**: When external hosts restrict direct streaming, the player gracefully notifies users and provides direct links to official sources.
+
+---
+
+## 🌐 Multilingual Support
+
+Buddha Audio supports 3 primary UI languages:
+
+- **English** (en)
+- **Hindi** (hi)
+- **Marathi** (mr)
+
+_Note: UI language configuration is managed separately from audio content spoken language._
+
+---
+
+## 👥 Contributors & Maintainers
+
+### Aatish
+
+Lead Architect & Developer  
+GitHub: [https://github.com/aatishstack](https://github.com/aatishstack)
+
+### Pallavi Bhagat
+
+Full-Stack Engineer & Collaborator  
+GitHub: [https://github.com/pallavibhole8](https://github.com/pallavibhole8)
 
 ---
 
 ## 🌿 Git & Collaboration Workflow
 
-### Primary Maintainers
+- `main`: Protected production-ready code.
+- `develop`: Active integration branch.
+- `feature/*`: Feature development branches.
+- `fix/*`: Bugfix and verification branches.
+- `chore/*`: Maintenance and documentation updates.
 
-- **Aatish** (Lead Architect & Developer)
-- **Pallavi Bhagat** (Full-Stack Engineer & Collaborator)
-
-### Branch Structure
-
-- `main`: Protected production branch.
-- `develop`: Integration & staging branch.
-- `feature/*`: Short-lived feature branches.
-- `fix/*`: Bugfix branches.
-- `chore/*`: Tooling and documentation maintenance.
+```text
+develop ──► feature/* ──► Pull Request ──► develop ──► Release ──► main
+```
 
 ---
 
-## 📜 Licensing Disclaimer
+## 🛡️ License
 
-- **Software Codebase**: MIT License (allows global community contribution and self-hosting).
-- **Educational Content Disclaimer**: Third-party Buddhist texts, translations, audio narrations, cover artwork, and media files are governed by separate content licenses (Public Domain, Creative Commons, or permissioned agreements) explicitly tracked per item in `content_licenses`.
+- **Codebase**: [MIT License](LICENSE)
+- **Content**: Individual Public Domain / Creative Commons licenses per item.
